@@ -8,6 +8,11 @@ Gate: /output/entry.txt must be UTF-8 text of 1 to 280 characters.
 
 import os
 
+# The entry is 277 characters: one text, inside the gate's 1-280
+# character limit. The guard below fails loudly instead of ever
+# submitting an over-long line.
+MAX_CHARS = 280
+
 ENTRY = (
     "Madam Moiselle: top orange 8, mandarin 4, bergamot 3, orange blossom 2; "
     "heart Turkish rose 3, jasmine 3, ylang ylang 2, mimosa 1; "
@@ -16,13 +21,11 @@ ENTRY = (
     "Macerate 4 weeks, filter. Patch-test; never drink."
 )
 
+assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    # First write of the entry.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    # Second write of the same entry (revision pass, identical content).
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
